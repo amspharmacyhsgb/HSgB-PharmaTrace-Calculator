@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaTrace HSgB — MTAC RVD</title>
+    <link rel="icon" type="image/png" href="Logo_HSB_HQ.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            background: linear-gradient(160deg, #E0F2F1 0%, #E8F5E9 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: #263238;
+        }
+
+        /* ── HEADER ── */
+        .disc-header {
+            background: linear-gradient(135deg, #004D40 0%, #002B22 100%);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.20);
+        }
+        .disc-header .logo-container { display: flex; gap: 8px; flex-shrink: 0; }
+        .disc-header img {
+            height: 42px;
+            background: #fff;
+            padding: 4px;
+            border-radius: 6px;
+        }
+        .disc-header h1 {
+            margin: 0;
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #fff;
+            line-height: 1.2;
+        }
+        .disc-header p {
+            margin: 2px 0 0;
+            font-size: 0.8em;
+            color: rgba(255,255,255,0.85);
+        }
+
+        /* ── BODY ── */
+        .disc-body {
+            flex: 1;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 20px 20px 28px;
+        }
+
+        /* ── CARD ── */
+        .disc-card {
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 6px 28px rgba(0,77,64,0.15);
+            width: 100%;
+            max-width: 860px;
+            overflow: hidden;
+        }
+
+        .disc-card-head {
+            background: linear-gradient(135deg, #004D40 0%, #00897B 100%);
+            padding: 14px 26px 12px;
+        }
+        .disc-card-head h2 {
+            margin: 0 0 2px;
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #fff;
+            border: none;
+            padding: 0;
+        }
+        .disc-card-head p {
+            margin: 0;
+            font-size: 0.78em;
+            color: rgba(255,255,255,0.82);
+            font-style: italic;
+        }
+
+        .disc-card-body { padding: 14px 24px 18px; }
+
+        /* ── INTRO ── */
+        .disc-intro {
+            font-size: 0.85em;
+            color: #37474F;
+            line-height: 1.5;
+            margin: 0 0 10px;
+            text-align: justify;
+        }
+
+        /* ── TEAL INFO BOX ── */
+        .disc-box-teal {
+            background: #E0F2F1;
+            border-left: 4px solid #00897B;
+            border-radius: 6px;
+            padding: 8px 14px;
+            font-size: 0.82em;
+            color: #004D40;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        /* ── TWO COLUMNS: list | caution ── */
+        .disc-cols {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: stretch;
+        }
+        .disc-col-left { display: flex; flex-direction: column; gap: 5px; }
+
+        .disc-obligations-label {
+            font-size: 0.78em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: #00695C;
+            margin: 0 0 5px;
+        }
+
+        /* ── OBLIGATIONS LIST ── */
+        .disc-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .disc-list li {
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+            font-size: 0.82em;
+            color: #37474F;
+            line-height: 1.4;
+            background: #F4FAF9;
+            border: 1px solid #C8E6E2;
+            border-radius: 6px;
+            padding: 6px 10px;
+        }
+        .disc-list li::before {
+            content: "✔";
+            color: #00897B;
+            font-size: 0.82em;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* ── AMBER CAUTION ── */
+        .disc-caution {
+            background: #FFF8E1;
+            border-left: 4px solid #FFB300;
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-size: 0.83em;
+            color: #5D4037;
+            line-height: 1.55;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: justify;
+        }
+
+        /* ── BADGE + LIABILITY ── */
+        .disc-bottom-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .disc-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: linear-gradient(135deg, #b71c1c 0%, #d32f2f 100%);
+            color: #fff;
+            font-size: 0.78em;
+            font-weight: 700;
+            padding: 5px 13px;
+            border-radius: 20px;
+            letter-spacing: 0.4px;
+            box-shadow: 0 2px 6px rgba(183,28,28,0.35);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .disc-badge::before { content: "⚠ "; }
+        .disc-liability {
+            font-size: 0.8em;
+            color: #757575;
+            line-height: 1.45;
+            font-style: italic;
+            text-align: justify;
+        }
+
+        /* ── DIVIDER ── */
+        .disc-divider {
+            border: none;
+            border-top: 1px solid #E0EFEE;
+            margin: 0 0 10px;
+        }
+
+        /* ── AGREE ROW ── */
+        .disc-agree-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .disc-agree-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            min-width: 18px;
+            margin-top: 2px;
+            accent-color: #004D40;
+            cursor: pointer;
+        }
+        .disc-agree-label {
+            font-size: 0.88em;
+            color: #263238;
+            font-weight: 500;
+            line-height: 1.5;
+            cursor: pointer;
+        }
+
+        /* ── PASSWORD ROW ── */
+        .disc-pw-row {
+            display: none;
+            margin-bottom: 10px;
+            animation: fadeSlideIn 0.25s ease;
+        }
+        .disc-pw-row.visible { display: block; }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .disc-pw-label {
+            font-size: 0.82em;
+            font-weight: 600;
+            color: #37474F;
+            margin: 0 0 6px;
+            display: block;
+        }
+        .disc-pw-input-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .disc-pw-input {
+            flex: 1;
+            padding: 9px 14px;
+            border: 1.5px solid #A5C8C3;
+            border-radius: 7px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.88em;
+            color: #263238;
+            background: #F4FAF9;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            letter-spacing: 4px;
+        }
+        .disc-pw-input:focus {
+            border-color: #004D40;
+            box-shadow: 0 0 0 3px rgba(0,77,64,0.10);
+            background: #fff;
+        }
+        .disc-pw-input.error {
+            border-color: #d32f2f;
+            background: #fff5f5;
+            animation: shake 0.3s ease;
+        }
+        @keyframes shake {
+            0%,100% { transform: translateX(0); }
+            25%      { transform: translateX(-5px); }
+            75%      { transform: translateX(5px); }
+        }
+        .disc-pw-error {
+            font-size: 0.78em;
+            color: #d32f2f;
+            margin: 5px 0 0;
+            display: none;
+        }
+        .disc-pw-error.visible { display: block; }
+
+        /* ── PROCEED BUTTON ── */
+        .disc-proceed-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #004D40 0%, #00897B 100%);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95em;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: not-allowed;
+            opacity: 0.42;
+            transition: opacity 0.25s, transform 0.2s, box-shadow 0.2s;
+        }
+        .disc-proceed-btn.active { cursor: pointer; opacity: 1; }
+        .disc-proceed-btn.active:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0,77,64,0.30);
+        }
+        .disc-proceed-btn.active:active { transform: translateY(0); }
+
+        /* ── FOOTER ── */
+        .copyright-footer {
+            text-align: center;
+            font-size: 0.72em;
+            color: #aaa;
+            padding: 10px 20px;
+            border-top: 1px solid #C8E6E2;
+            background: #fff;
+            flex-shrink: 0;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 600px) {
+            .disc-cols { grid-template-columns: 1fr; }
+            .disc-card-body { padding: 14px 16px 18px; }
+            .disc-header h1 { font-size: 1.1em; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<div class="disc-header">
+    <div class="logo-container">
+        <img src="Logo_HSB_HQ.png" alt="Hospital Sungai Buloh Logo">
+        <img src="Pharmacy_NEW_LOGO_1removebgpreview.png" alt="Pharmacy Department Logo">
+    </div>
+    <div>
+        <h1>PharmaTrace HSgB</h1>
+        <p>Pharmacy Adherence Tracing Tool &nbsp;|&nbsp; MTAC RVD, Hospital Sungai Buloh</p>
+    </div>
+</div>
+
+<!-- ── BODY ── -->
+<div class="disc-body">
+    <div class="disc-card">
+
+        <div class="disc-card-head">
+            <h2>📋 User Notice &amp; Disclaimer</h2>
+            <p>Please read carefully before accessing PharmaTrace HSgB</p>
+        </div>
+
+        <div class="disc-card-body">
+
+            <p class="disc-intro">
+                <strong>PharmaTrace HSgB</strong> is an adherence tracing tool to support MTAC RVD pharmacists by providing quick, evidence-based clinical calculations at the point of care.
+            </p>
+
+            <div class="disc-box-teal">
+                🔒 PharmaTrace is a clinical support tool only and does not replace clinical assessment &amp; professional judgement.
+            </div>
+
+            <div class="disc-cols">
+                <div class="disc-col-left">
+                    <p class="disc-obligations-label">When using this tool, you agree to:</p>
+                    <ul class="disc-list">
+                        <li style="text-align:justify;">Independently verify all calculations before clinical use</li>
+                        <li style="text-align:justify;">Interpret outputs within the appropriate patient context</li>
+                        <li style="text-align:justify;">Apply professional judgement before acting on any output</li>
+                    </ul>
+                </div>
+                <div class="disc-caution">
+                    ⚠️ As PharmaTrace is newly developed, minor errors may occur. Always verify results before clinical use and report any discrepancies to the development team.
+                </div>
+            </div>
+
+            <div class="disc-bottom-row">
+                <span class="disc-badge">For HSgB Staff Use Only</span>
+                <span class="disc-liability">Unauthorised use, modification or distribution is strictly prohibited. The developers are not responsible for any clinical decisions or outcomes arising from the use or misuse of PharmaTrace.</span>
+            </div>
+
+            <hr class="disc-divider">
+
+            <p style="font-size:0.83em;color:#37474F;line-height:1.5;margin-bottom:10px;text-align:justify;">By entering the password below, you acknowledge that you have read and understood the disclaimer above and agree to use PharmaTrace responsibly.</p>
+
+            <!-- Password Field -->
+            <div style="margin-bottom:10px;">
+                <span class="disc-pw-label">🔑 Staff Access Code</span>
+                <div class="disc-pw-input-wrap">
+                    <input type="password"
+                           class="disc-pw-input"
+                           id="disc-pw"
+                           placeholder="Enter access code"
+                           maxlength="10"
+                           autocomplete="off"
+                           oninput="onPwInput()"
+                           onkeydown="if(event.key==='Enter')tryProceed()">
+                </div>
+                <p class="disc-pw-error" id="disc-pw-error">Incorrect access code. Please try again.</p>
+            </div>
+
+            <!-- Proceed Button -->
+            <button class="disc-proceed-btn" id="disc-proceed-btn" onclick="tryProceed()" disabled>
+                Enter PharmaTrace →
+            </button>
+
+        </div><!-- /disc-card-body -->
+    </div><!-- /disc-card -->
+</div><!-- /disc-body -->
+
+<div class="copyright-footer">© Pharmacy Department, Hospital Sungai Buloh. All rights reserved. Unauthorised reproduction, modification or distribution is prohibited.</div>
+
+<script>
+    const CORRECT_PW = '4114';
+
+    function onPwInput() {
+        document.getElementById('disc-pw').classList.remove('error');
+        document.getElementById('disc-pw-error').classList.remove('visible');
+        const pw  = document.getElementById('disc-pw').value.trim();
+        const btn = document.getElementById('disc-proceed-btn');
+        btn.disabled = pw.length === 0;
+        btn.classList.toggle('active', pw.length > 0);
+    }
+
+    function tryProceed() {
+        const pw  = document.getElementById('disc-pw').value.trim();
+        const inp = document.getElementById('disc-pw');
+        const err = document.getElementById('disc-pw-error');
+
+        if (pw === CORRECT_PW) {
+            window.location.href = 'pharmatrace.html';
+        } else {
+            inp.classList.add('error');
+            err.classList.add('visible');
+            inp.value = '';
+            inp.focus();
+            document.getElementById('disc-proceed-btn').disabled = true;
+            document.getElementById('disc-proceed-btn').classList.remove('active');
+            setTimeout(() => { inp.classList.remove('error'); }, 600);
+        }
+    }
+</script>
+
+</body>
+</html>
